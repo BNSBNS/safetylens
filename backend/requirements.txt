@@ -1,0 +1,15 @@
+# SafetyLens backend (FastAPI). Runs in the `testroboflow` conda env (Python 3.12):
+#   conda activate testroboflow
+#   pip install -r requirements.txt
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+httpx==0.28.1
+sqlmodel==0.0.22
+bcrypt==4.2.1
+PyJWT==2.10.1
+pydantic-settings==2.7.1
+python-multipart==0.0.20
+slowapi==0.1.9
+truststore==0.10.1
+pytest==8.3.4
+

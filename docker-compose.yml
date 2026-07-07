@@ -1,0 +1,50 @@
+# SafetyLens — full stack deployment.
+#
+# Usage:
+#   cd safetylens
+#   docker compose up --build
+#
+# Three services:
+#   inference-server — Roboflow model server (GPU), backend proxies to it
+#   backend          — FastAPI (auth, config, alerts, inference proxy)
+#   frontend         — Next.js dashboard at localhost:3000
+
+services:
+  inference-server:
+    image: roboflow/roboflow-inference-server-gpu:latest
+    ports:
+      - "9001:9001"
+    environment:
+      ROBOFLOW_API_KEY: ${ROBOFLOW_API_KEY}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file: ./backend/.env
+    environment:
+      ROBOFLOW_API_URL_LOCAL: http://inference-server:9001
+    depends_on:
+      - inference-server
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      BACKEND_ORIGIN: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy

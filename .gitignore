@@ -1,0 +1,45 @@
+# --- Secrets: never commit any real env file ---------------------------------
+.env
+.env.*
+*.env
+# Keep the example templates. (gitignore has NO inline comments, so the negations
+# below must each sit on their own line.)
+!.env.example
+!*.env.example
+
+# --- Node / Next.js (frontend) -----------------------------------------------
+node_modules/
+.next/
+out/
+dist/
+*.local
+.vercel/
+.turbo/
+.eslintcache
+.swc/
+coverage/
+*.tsbuildinfo
+
+.claude
+
+# --- Python / FastAPI (backend) ----------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# --- Local data ---------------------------------------------------------------
+*.sqlite3
+*.db
+compliance_log.csv
+
+# --- Editor / OS / tooling ----------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+logs/
+*.log
+.claude/settings.local.json

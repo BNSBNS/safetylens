@@ -1,0 +1,7 @@
+__pycache__
+*.pyc
+.env
+*.db
+.ruff_cache
+.pytest_cache
+workflow_blocks
